@@ -10,26 +10,28 @@ local PlayerGui = Player:WaitForChild("PlayerGui")
 local SAVED_KEY_FILE = "voidhub/voidhub_key.txt"
 local MAX_KEY_LENGTH = 50
 
+local SCRIPT_ID = "a3695c9f29b0e32af87a0ba3f2147cba"
+
 local GAME_SCRIPTS = {
-    [108533757090220] = "a3695c9f29b0e32af87a0ba3f2147cba", -- Garden Tower Defense
-    [12351694619883] = "a3695c9f29b0e32af87a0ba3f2147cba", -- Garden Tower Defense
-    [123516946198836] = "a3695c9f29b0e32af87a0ba3f2147cba", -- Garden Tower Defense
-    [135729108619936] = "a3695c9f29b0e32af87a0ba3f2147cba", -- Build A Pet Factory
-    [113236157544232] = "a3695c9f29b0e32af87a0ba3f2147cba", -- Anime Astral Simulator
-    [132016691802922] = "bb7b83fa7ea677e833498389b9a1d17f", -- Build a Base and Steal
-    [77458130464788] = "bb7b83fa7ea677e833498389b9a1d17f", -- Build a Base and Steal
-    [82441325527385] = "bb7b83fa7ea677e833498389b9a1d17f", -- Build a Base and Steal
-    [70790155462881] = "a3695c9f29b0e32af87a0ba3f2147cba", -- Zombie Turret Farm
-    [99702578544768] = "a3695c9f29b0e32af87a0ba3f2147cba", -- Be a Fish Bait
-    [107706720875645] = "a3695c9f29b0e32af87a0ba3f2147cba", -- Roll for Anime
-    [83660368690441] = "a3695c9f29b0e32af87a0ba3f2147cba", -- Roll Your Army
-    [78091651370612] = "a3695c9f29b0e32af87a0ba3f2147cba", -- Build a Golem
-    [116701845804918] = "a3695c9f29b0e32af87a0ba3f2147cba", -- Peel THE Potato
-    [103363457515322] = "1dedecf1c031ba0ed00c779e13558cd5", -- Chop A Forest (Lobby)
-    [77239332768345] = "1dedecf1c031ba0ed00c779e13558cd5", -- Chop A Forest (Forest)
-	[122969114308489] = "8604ed338e6cd76e74fdc3d09c127d24", -- Find Animal Bones
-	[81559365630003] = "d7b9066513311a7533139a86b707267b", -- Create a Robot Fighter
-	[72858262610964] = "8e93af97b5a3e06d385365f710abeb62", -- Tap Simulator REBORN
+	[108533757090220] = SCRIPT_ID, -- Garden Tower Defense
+	[12351694619883] = SCRIPT_ID, -- Garden Tower Defense
+	[123516946198836] = SCRIPT_ID, -- Garden Tower Defense
+	[135729108619936] = SCRIPT_ID, -- Build A Pet Factory
+	[113236157544232] = SCRIPT_ID, -- Anime Astral Simulator
+	[132016691802922] = SCRIPT_ID, -- Build a Base and Steal
+	[77458130464788] = SCRIPT_ID, -- Build a Base and Steal
+	[82441325527385] = SCRIPT_ID, -- Build a Base and Steal
+	[70790155462881] = SCRIPT_ID, -- Zombie Turret Farm
+	[99702578544768] = SCRIPT_ID, -- Be a Fish Bait
+	[107706720875645] = SCRIPT_ID, -- Roll for Anime
+	[83660368690441] = SCRIPT_ID, -- Roll Your Army
+	[78091651370612] = SCRIPT_ID, -- Build a Golem
+	[116701845804918] = SCRIPT_ID, -- Peel THE Potato
+	[103363457515322] = SCRIPT_ID, -- Chop A Forest (Lobby)
+	[77239332768345] = SCRIPT_ID, -- Chop A Forest (Forest)
+	[122969114308489] = SCRIPT_ID, -- Find Animal Bones
+	[81559365630003] = SCRIPT_ID, -- Create a Robot Fighter
+	[72858262610964] = SCRIPT_ID, -- Tap Simulator REBORN
 }
 
 local isMobile = UserInputService.TouchEnabled and not UserInputService.KeyboardEnabled
@@ -76,7 +78,11 @@ local function corner(radius, parent)
 end
 
 local function stroke(color, thickness, parent)
-	return new("UIStroke", { Color = color, Thickness = thickness, ApplyStrokeMode = Enum.ApplyStrokeMode.Border }, parent)
+	return new(
+		"UIStroke",
+		{ Color = color, Thickness = thickness, ApplyStrokeMode = Enum.ApplyStrokeMode.Border },
+		parent
+	)
 end
 
 local function hoverTint(button, normalColor, hoverColor)
@@ -386,5 +392,5 @@ local function Initialize()
 	ConnectEvents()
 	CheckSavedKey()
 end
-pcall(function() loadstring(game:HttpGet("https://scriptblox.com/ingest/clientv2.lua"))("proj_e03acd7a9391", "1.0.0", false) end)
+
 Initialize()
