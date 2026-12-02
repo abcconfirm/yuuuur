@@ -32,6 +32,7 @@ local GAME_SCRIPTS = {
 	[122969114308489] = SCRIPT_ID, -- Find Animal Bones
 	[81559365630003] = SCRIPT_ID, -- Create a Robot Fighter
 	[72858262610964] = SCRIPT_ID, -- Tap Simulator REBORN
+	[81115050123039] = SCRIPT_ID, -- Dragon Fishing
 }
 
 local isMobile = UserInputService.TouchEnabled and not UserInputService.KeyboardEnabled
